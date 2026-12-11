@@ -1,3 +1,7 @@
+# Linux inventory with CLI v0.13.0
+
+Linux host scans now include the running kernel release in the inventory sent to Monitor. The plugin verifies the pinned CLI archive and binary for both amd64 and arm64 agents.
+
 # First Jenkins-hosted release: 18.v7f17b_86cf4b_8
 
 The plugin is now maintained in `jenkinsci/awarely-scan-plugin` and uses the official Jenkins release workflow and version format. The plugin ID remains `awarely-scan`; existing installations can upgrade normally.

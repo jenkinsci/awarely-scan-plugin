@@ -2,7 +2,7 @@
 
 **Jenkins-hosted release: 18.v7f17b_86cf4b_8. Official source: jenkinsci/awarely-scan-plugin.**
 
-[Install the plugin and review release formats](docs/releases.md). Pins: CLI v0.12.0 and managed Syft 1.54.1.
+[Install the plugin and review release formats](docs/releases.md). Pins: CLI v0.13.0 and managed Syft 1.54.1.
 
 Generate an SBOM during a build, check it with Awarely Monitor, and explicitly synchronize one inventory source when appropriate. The plugin uses the same CLI and managed Syft as the terminal workflow. It does not build your application or install its dependencies.
 
