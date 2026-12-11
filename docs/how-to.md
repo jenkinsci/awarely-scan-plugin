@@ -1,6 +1,6 @@
 # Jenkins: from installation to your first inventory check
 
-Plugin source, documentation and current releases live in [awarely-scan-plugin](https://github.com/jenkinsci/awarely-scan-plugin). The official release, **18.v7f17b_86cf4b_8**, is available in the [Jenkins Update Center](https://plugins.jenkins.io/awarely-scan/).
+Plugin source, documentation and current releases live in [awarely-scan-plugin](https://github.com/jenkinsci/awarely-scan-plugin). Install updates through the Jenkins Plugin Manager. See the [latest Jenkins-hosted release](https://github.com/jenkinsci/awarely-scan-plugin/releases/latest) for the current version and changes.
 
 This guide covers Jenkins-hosted releases and the historical 0.2.0 GitHub HPI. Start with a staging Jenkins controller. [Release formats and verification](releases.md) explains the difference.
 
@@ -135,6 +135,8 @@ awarelyScan collector: 'java', mode: 'check',
 Build the JAR/WAR/EAR and include dependencies before scanning. Scanning an empty source directory is not equivalent to scanning the built application. Syft is managed by the pinned CLI release; there is no interactive prompt and no arbitrary Syft version setting.
 
 ## 6. Synchronize a deployed inventory
+
+For a Linux host, follow the [README quick start](../README.md#quick-start--sync-a-linux-agent). After a successful sync, the source in **Settings → Assets → Scanner-managed sources** shows **Running kernel at last sync** when the agent reports it. Compare it with `uname -r` on that agent.
 
 Use a dedicated **Sync only** credential and a trusted deployment job. Give each application/environment source one writer job. Synchronize the inventory that represents the deployed artifact, after the deployment succeeds; a build that merely compiles code should usually perform `check`.
 

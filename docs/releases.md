@@ -8,6 +8,12 @@ Install from **Manage Jenkins → Plugins → Available plugins → Awarely Scan
 
 CLI **v0.13.0** and managed Syft **1.54.1** remain pinned. Jenkins-hosted HPI releases use Jenkins publication infrastructure; the historical GitHub Sigstore command below applies only to the original GitHub-built assets.
 
+## Verified Update Center upgrade on 2026-12-11
+
+Jenkins 2.580.1 upgraded Awarely Scan from `18.v7f17b_86cf4b_8` to [`21.v712606b_cd236`](https://github.com/jenkinsci/awarely-scan-plugin/releases/tag/21.v712606b_cd236) from the default Update Center with signature verification enabled. The installed HPI matched the catalog SHA-256 `1529097334481cde77ed157bce4248d84258dbcf0a5407475cdd00a44dec38c8`.
+
+After the controller restarted, the plugin ran CLI v0.13.0 on an Ubuntu 24.04 ARM64 agent with verified tool downloads enabled. A host inventory sync sent 678 packages matching the installed package database. Monitor displayed the running kernel reported by `uname -r` for that source.
+
 ## Official installation smoke test
 
 On 2026-10-17, an isolated Jenkins 2.580.1 / JDK 21 controller upgraded the manually installed 0.2.0 plugin to **18.v7f17b_86cf4b_8** through Jenkins Update Center. Signed metadata verification remained enabled. The installed HPI SHA-256 matched `a732c60795611d61d41d1ec491b9a4ab07cc5b8638cc211bb671c57b72d2038e`.
@@ -16,22 +22,21 @@ The plugin loaded without failures after restart, preserved all existing Awarely
 
 This verifies the official upgrade path and a scan/Check workflow. The catalog used synthetic acceptance data; this is not a fresh-controller dependency installation test or a repeat of every collector/security test.
 
-## Manual installation of the first Jenkins-hosted release
+## Manual installation of the current Jenkins release
 
-Prefer Plugin Manager. For an administrator-managed manual installation, download the official HPI and its SHA-256 from the [Jenkins Maven release directory](https://repo.jenkins-ci.org/releases/io/jenkins/plugins/awarely-scan/18.v7f17b_86cf4b_8/), using a new empty directory:
+The Jenkins Plugin Manager resolves dependencies and verifies downloads automatically. For a manual installation, use a new empty directory. On Linux, this example uses GitHub CLI to select the latest published release, then downloads the HPI and its SHA-256 from the official Jenkins Maven repository.
 
 ```sh
-curl --fail --location --proto '=https' --proto-redir '=https' \
-  'https://repo.jenkins-ci.org/releases/io/jenkins/plugins/awarely-scan/18.v7f17b_86cf4b_8/awarely-scan-18.v7f17b_86cf4b_8.hpi' \
-  -o awarely-scan-18.v7f17b_86cf4b_8.hpi
-curl --fail --location --proto '=https' --proto-redir '=https' \
-  'https://repo.jenkins-ci.org/releases/io/jenkins/plugins/awarely-scan/18.v7f17b_86cf4b_8/awarely-scan-18.v7f17b_86cf4b_8.hpi.sha256' \
-  -o awarely-scan-18.v7f17b_86cf4b_8.hpi.sha256
-sha256sum awarely-scan-18.v7f17b_86cf4b_8.hpi
-cat awarely-scan-18.v7f17b_86cf4b_8.hpi.sha256
+set -eu
+version=$(gh api repos/jenkinsci/awarely-scan-plugin/releases/latest --jq .tag_name)
+artifact="awarely-scan-${version}.hpi"
+url="https://repo.jenkins-ci.org/releases/io/jenkins/plugins/awarely-scan/${version}/${artifact}"
+curl --fail --location --proto '=https' --proto-redir '=https' "$url" -o "$artifact"
+curl --fail --location --proto '=https' --proto-redir '=https' "$url.sha256" -o "$artifact.sha256"
+printf '%s  %s\n' "$(cat "$artifact.sha256")" "$artifact" | sha256sum -c -
 ```
 
-The two SHA-256 values must be identical; stop if either download fails or they differ. On macOS use `shasum -a 256` instead of `sha256sum`. These are official Jenkins repository artifacts/checksums, not the historical GitHub Sigstore bundles below. Install the required dependencies and upload the HPI as described in the [walkthrough](how-to.md#1-prepare-jenkins-once). Keep a controller backup and validate on staging before production.
+Continue when the checksum verification reports `OK`. The [walkthrough](how-to.md#1-prepare-jenkins-once) covers installing dependencies and uploading the verified HPI.
 
 ## Preserved GitHub releases
 
