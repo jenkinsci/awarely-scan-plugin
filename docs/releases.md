@@ -22,22 +22,21 @@ The plugin loaded without failures after restart, preserved all existing Awarely
 
 This verifies the official upgrade path and a scan/Check workflow. The catalog used synthetic acceptance data; this is not a fresh-controller dependency installation test or a repeat of every collector/security test.
 
-## Manual installation of the first Jenkins-hosted release
+## Manual installation of the current Jenkins release
 
-Prefer Plugin Manager. For an administrator-managed manual installation, download the official HPI and its SHA-256 from the [Jenkins Maven release directory](https://repo.jenkins-ci.org/releases/io/jenkins/plugins/awarely-scan/18.v7f17b_86cf4b_8/), using a new empty directory:
+The Jenkins Plugin Manager resolves dependencies and verifies downloads automatically. For a manual installation, use a new empty directory. On Linux, this example uses GitHub CLI to select the latest published release, then downloads the HPI and its SHA-256 from the official Jenkins Maven repository.
 
 ```sh
-curl --fail --location --proto '=https' --proto-redir '=https' \
-  'https://repo.jenkins-ci.org/releases/io/jenkins/plugins/awarely-scan/18.v7f17b_86cf4b_8/awarely-scan-18.v7f17b_86cf4b_8.hpi' \
-  -o awarely-scan-18.v7f17b_86cf4b_8.hpi
-curl --fail --location --proto '=https' --proto-redir '=https' \
-  'https://repo.jenkins-ci.org/releases/io/jenkins/plugins/awarely-scan/18.v7f17b_86cf4b_8/awarely-scan-18.v7f17b_86cf4b_8.hpi.sha256' \
-  -o awarely-scan-18.v7f17b_86cf4b_8.hpi.sha256
-sha256sum awarely-scan-18.v7f17b_86cf4b_8.hpi
-cat awarely-scan-18.v7f17b_86cf4b_8.hpi.sha256
+set -eu
+version=$(gh api repos/jenkinsci/awarely-scan-plugin/releases/latest --jq .tag_name)
+artifact="awarely-scan-${version}.hpi"
+url="https://repo.jenkins-ci.org/releases/io/jenkins/plugins/awarely-scan/${version}/${artifact}"
+curl --fail --location --proto '=https' --proto-redir '=https' "$url" -o "$artifact"
+curl --fail --location --proto '=https' --proto-redir '=https' "$url.sha256" -o "$artifact.sha256"
+printf '%s  %s\n' "$(cat "$artifact.sha256")" "$artifact" | sha256sum -c -
 ```
 
-The two SHA-256 values must be identical; stop if either download fails or they differ. On macOS use `shasum -a 256` instead of `sha256sum`. These are official Jenkins repository artifacts/checksums, not the historical GitHub Sigstore bundles below. Install the required dependencies and upload the HPI as described in the [walkthrough](how-to.md#1-prepare-jenkins-once). Keep a controller backup and validate on staging before production.
+Continue when the checksum verification reports `OK`. The [walkthrough](how-to.md#1-prepare-jenkins-once) covers installing dependencies and uploading the verified HPI.
 
 ## Preserved GitHub releases
 

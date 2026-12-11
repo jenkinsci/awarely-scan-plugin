@@ -148,6 +148,8 @@ Scanarea Linux descrie **agentul Jenkins**. Nu scanează automat serverul de pro
 
 ## 6. Sincronizarea inventarului implementat
 
+Pentru inventarul unei mașini Linux, urmează [ghidul rapid din README](../README.md#ghid-rapid--sincronizarea-unui-agent-linux). După sincronizare, în **Setări → Active → Surse gestionate de scanner**, sursa afișează **Kernel activ la ultima sincronizare** dacă agentul a trimis valoarea. O poți verifica pe agent cu `uname -r`.
+
 Folosește o credențială separată **Sync only** și un job de deployment de încredere. Fiecare sursă aplicație/mediu trebuie să aibă un singur job care o actualizează. Sincronizează inventarul artefactului implementat după deployment-ul reușit; un simplu build ar trebui, de regulă, să folosească `check`.
 
 ```groovy

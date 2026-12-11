@@ -136,6 +136,8 @@ Build the JAR/WAR/EAR and include dependencies before scanning. Scanning an empt
 
 ## 6. Synchronize a deployed inventory
 
+For a Linux host, follow the [README quick start](../README.md#quick-start--sync-a-linux-agent). After a successful sync, the source in **Settings → Assets → Scanner-managed sources** shows **Running kernel at last sync** when the agent reports it. Compare it with `uname -r` on that agent.
+
 Use a dedicated **Sync only** credential and a trusted deployment job. Give each application/environment source one writer job. Synchronize the inventory that represents the deployed artifact, after the deployment succeeds; a build that merely compiles code should usually perform `check`.
 
 ```groovy
