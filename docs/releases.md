@@ -8,6 +8,12 @@ Install from **Manage Jenkins → Plugins → Available plugins → Awarely Scan
 
 CLI **v0.13.0** and managed Syft **1.54.1** remain pinned. Jenkins-hosted HPI releases use Jenkins publication infrastructure; the historical GitHub Sigstore command below applies only to the original GitHub-built assets.
 
+## Verified Update Center upgrade on 2026-12-11
+
+Jenkins 2.580.1 upgraded Awarely Scan from `18.v7f17b_86cf4b_8` to [`21.v712606b_cd236`](https://github.com/jenkinsci/awarely-scan-plugin/releases/tag/21.v712606b_cd236) from the default Update Center with signature verification enabled. The installed HPI matched the catalog SHA-256 `1529097334481cde77ed157bce4248d84258dbcf0a5407475cdd00a44dec38c8`.
+
+After the controller restarted, the plugin ran CLI v0.13.0 on an Ubuntu 24.04 ARM64 agent with verified tool downloads enabled. A host inventory sync sent 678 packages matching the installed package database. Monitor displayed the running kernel reported by `uname -r` for that source.
+
 ## Official installation smoke test
 
 On 2026-10-17, an isolated Jenkins 2.580.1 / JDK 21 controller upgraded the manually installed 0.2.0 plugin to **18.v7f17b_86cf4b_8** through Jenkins Update Center. Signed metadata verification remained enabled. The installed HPI SHA-256 matched `a732c60795611d61d41d1ec491b9a4ab07cc5b8638cc211bb671c57b72d2038e`.

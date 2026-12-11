@@ -1,6 +1,6 @@
 # Jenkins: de la instalare la prima verificare
 
-Codul pluginului, documentația și release-urile curente sunt în [awarely-scan-plugin](https://github.com/jenkinsci/awarely-scan-plugin). Release-ul oficial, **18.v7f17b_86cf4b_8**, este disponibil în [Jenkins Update Center](https://plugins.jenkins.io/awarely-scan/).
+Codul pluginului, documentația și release-urile curente sunt în [awarely-scan-plugin](https://github.com/jenkinsci/awarely-scan-plugin). Instalează actualizările din managerul de pluginuri Jenkins. Versiunea curentă și modificările ei sunt în [ultimul release oficial](https://github.com/jenkinsci/awarely-scan-plugin/releases/latest).
 
 Acest ghid acoperă release-urile găzduite de Jenkins și HPI-ul istoric 0.2.0 de pe GitHub. Începe pe un Jenkins de staging. [Ghidul de release](releases.md) explică formatele și verificarea.
 

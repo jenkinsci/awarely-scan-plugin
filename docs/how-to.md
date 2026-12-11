@@ -1,6 +1,6 @@
 # Jenkins: from installation to your first inventory check
 
-Plugin source, documentation and current releases live in [awarely-scan-plugin](https://github.com/jenkinsci/awarely-scan-plugin). The official release, **18.v7f17b_86cf4b_8**, is available in the [Jenkins Update Center](https://plugins.jenkins.io/awarely-scan/).
+Plugin source, documentation and current releases live in [awarely-scan-plugin](https://github.com/jenkinsci/awarely-scan-plugin). Install updates through the Jenkins Plugin Manager. See the [latest Jenkins-hosted release](https://github.com/jenkinsci/awarely-scan-plugin/releases/latest) for the current version and changes.
 
 This guide covers Jenkins-hosted releases and the historical 0.2.0 GitHub HPI. Start with a staging Jenkins controller. [Release formats and verification](releases.md) explains the difference.
 

@@ -1,6 +1,6 @@
 # Awarely Scan for Jenkins
 
-**Jenkins-hosted release: 18.v7f17b_86cf4b_8. Official source: jenkinsci/awarely-scan-plugin.**
+[Latest Jenkins-hosted release](https://github.com/jenkinsci/awarely-scan-plugin/releases/latest)
 
 [Install the plugin and review release formats](docs/releases.md). Pins: CLI v0.13.0 and managed Syft 1.54.1.
 
