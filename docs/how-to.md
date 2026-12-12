@@ -223,8 +223,8 @@ Monitor requires an advisory for the exact ecosystem and package. NuGet IDs are 
 After dependency remediation, restore/build again and rerun the job. Check the new versions and coverage before interpreting fewer matches. The application advisory reporting window still applies.
 
 
-## Large inventories in the development build
+## Large inventories
 
 An existing CycloneDX file can contain up to 50,000 component entries and 40 MiB. A decoded Monitor check report can contain up to 32 MiB. Jenkins retains the full artifacts and limits the findings preview to 100. When the current and previous artifacts exceed 24 MiB together, the build shows that historical comparison is unavailable. The current assessment and gate still run.
 
-The plugin continues to verify the CLI pinned in its release. The v0.13.0 CLI has its original collection and remote limits. Large transfers require a compatible signed CLI release, a plugin release that pins it and an enabled Monitor organization. Do not edit the recorded digests. If a check exceeds the evidence limit, review a complete report in Monitor and any unevaluated components before approving the build.
+CLI v0.14.0 packs large transfers. The server must enable the large inventory pilot for the organization. Allow up to 2 MiB for the packed request and 24 MiB for the normalized inventory. Other organizations keep their current limits. For simultaneous syncs, use separate sources and stagger jobs. Temporary contention may trigger bounded retries using the original revision and idempotency key. For a revision conflict, verify which writer last changed the source before retrying. Keep the published checksums intact. If a check exceeds the evidence limit, review a complete report in Monitor and any unevaluated components before approving the build.

@@ -231,8 +231,8 @@ Monitor cere un aviz pentru ecosistemul și pachetul exact. La NuGet, numele nu 
 
 După remedierea dependențelor, execută din nou restore/build și jobul. Verifică versiunile și acoperirea înainte să interpretezi scăderea numărului de potriviri. Perioada de evaluare a avizelor pentru aplicații se aplică în continuare.
 
-## Inventare mari în versiunea de dezvoltare
+## Inventare mari
 
 Pluginul poate citi un fișier CycloneDX cu până la 50.000 de componente și 40 MiB. Raportul Monitor poate avea până la 32 MiB după decomprimare. Jenkins păstrează fișierele complete și afișează primele 100 de rezultate. Dacă fișierele pentru rularea curentă și cea precedentă depășesc împreună 24 MiB, comparația cu rularea precedentă devine indisponibilă. Evaluarea curentă și regulile de blocare a build-ului rămân active.
 
-CLI-ul v0.13.0 păstrează limitele inițiale. Pentru transferuri mari ai nevoie de o versiune compatibilă și semnată a CLI-ului, de o versiune a pluginului care verifică acel binar și de activarea opțiunii pentru organizația ta în Monitor. Păstrează sumele de control publicate. Dacă verificarea depășește limita de rezultate, consultă raportul complet din Monitor și componentele neevaluate înainte de aprobarea build-ului.
+CLI v0.14.0 comprimă transferurile mari. Organizația trebuie să fie inclusă în programul pilot din Monitor. Limitele sunt de 2 MiB pentru cererea comprimată și 24 MiB pentru inventarul normalizat. Restul organizațiilor își păstrează limitele curente. Folosește surse separate și eșalonează joburile. Dacă serviciul este ocupat temporar, CLI poate repeta cererea de un număr limitat de ori, cu aceeași revizie și aceeași cheie de idempotență. La conflict de revizie, verifică cine a actualizat ultima dată sursa. Păstrează sumele de control publicate. Dacă verificarea depășește limita de rezultate, consultă raportul complet din Monitor și componentele neevaluate înainte de aprobarea build-ului.
