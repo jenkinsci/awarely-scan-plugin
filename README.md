@@ -4,7 +4,7 @@ Awarely Scan collects software inventory on Jenkins agents. It can save an SBOM 
 
 [Latest Jenkins-hosted release](https://github.com/jenkinsci/awarely-scan-plugin/releases/latest) · [Jenkins Plugin Site](https://plugins.jenkins.io/awarely-scan/) · [Release verification](docs/releases.md)
 
-On 2026-12-11, Jenkins upgraded to [plugin `21.v712606b_cd236`](https://github.com/jenkinsci/awarely-scan-plugin/releases/tag/21.v712606b_cd236) from its signed Update Center. CLI `v0.13.0` synced a Linux agent’s running kernel to Monitor. [Verification details](docs/releases.md#verified-update-center-upgrade-on-2026-12-11)
+This branch pins CLI `v0.14.0` for Linux amd64 and arm64. Large inventory support requires an enabled Monitor organization. See [transfer limits and build gates](docs/how-to.md#large-inventories) or [limite și verificări](docs/how-to.ro.md#inventare-mari). Check the installed plugin version before using these limits.
 
 ## Quick start — sync a Linux agent
 

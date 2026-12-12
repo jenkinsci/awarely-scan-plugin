@@ -1,3 +1,9 @@
+# Large inventories with CLI v0.14.0
+
+Jenkins verifies the v0.14.0 Linux CLI on amd64 and arm64. Organizations in the Monitor pilot can sync up to 50,000 unique components within the transfer limits. Large check results retain the full evidence and enforce the build gate even when a historical comparison is unavailable. The UI previews up to 100 findings.
+
+[English guide](https://github.com/jenkinsci/awarely-scan-plugin/blob/main/docs/how-to.md#large-inventories) · [Ghid în română](https://github.com/jenkinsci/awarely-scan-plugin/blob/main/docs/how-to.ro.md#inventare-mari)
+
 # Linux inventory with CLI v0.13.0
 
 Linux host scans now include the running kernel release in the inventory sent to Monitor. The plugin verifies the pinned CLI archive and binary for both amd64 and arm64 agents.

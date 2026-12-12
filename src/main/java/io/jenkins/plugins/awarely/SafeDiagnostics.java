@@ -12,6 +12,12 @@ import java.util.Set;
 /** Recognizes fixed CLI failure lines without retaining or exposing arbitrary child output. */
 final class SafeDiagnostics extends OutputStream {
     private static final Map<String, String> MESSAGES = Map.of(
+            "Remote operation failed: API returned HTTP 413 (RESULT_LIMIT)",
+            "Check evidence exceeds the synchronous limit. Review a full Monitor report before approving this build.",
+            "Remote operation failed: API returned HTTP 413 (FLEET_STORAGE_LIMIT)",
+            "Account inventory storage is full. The last committed source remains active.",
+            "Remote operation failed: API returned HTTP 413 (INVENTORY_TOO_LARGE)",
+            "The merged inventory exceeds the account limits. The last committed source remains active.",
             "Remote operation failed: API returned HTTP 429 (RATE_LIMITED)",
             "Monitor rate limit reached. Stagger checks for this account and retry later; no successful assessment is reported.",
             "Remote operation failed: API returned HTTP 409 (INVENTORY_CONFLICT)",

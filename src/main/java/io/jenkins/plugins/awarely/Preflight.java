@@ -92,13 +92,13 @@ final class Preflight {
                     "PASS: requirements.txt is readable. This collector produces a partial inventory; sync cannot use it.");
         } else if (collector.equals("existing")) {
             var result = ScanResult.local(
-                    "preflight", "existing", "local", "", AgentFiles.read(input, 2 * 1024 * 1024), false);
+                    "preflight", "existing", "local", "", AgentFiles.read(input, BoundedJson.INVENTORY_LIMIT), false);
             messages.add(
                     result.isIncomplete()
                             ? "INFO: existing Awarely inventory has partial or unspecified coverage; synchronization will be refused."
                             : "PASS: existing inventory has the expected envelope and declared complete selected-input coverage. The CLI validates component contents during the actual operation.");
         } else if (collector.equals("import")) {
-            var json = BoundedJson.read(AgentFiles.read(input, BoundedJson.LIMIT));
+            var json = BoundedJson.readInventory(AgentFiles.read(input, BoundedJson.INVENTORY_LIMIT));
             if (!"CycloneDX".equals(json.path("bomFormat").asText())
                     || !json.path("components").isArray())
                 throw new IOException(

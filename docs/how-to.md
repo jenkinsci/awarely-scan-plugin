@@ -221,3 +221,10 @@ Replace `app` and `monitor-check` with your workspace directory and Jenkins cred
 Monitor requires an advisory for the exact ecosystem and package. NuGet IDs are case-insensitive; Go paths preserve case and major-version suffixes such as `/v2`. NuGet numeric revisions/prereleases and Go SemVer/pseudo-versions are compared explicitly. Unsupported advisory syntax produces product-level findings and `ADVISORY_RANGE_NOT_EVALUATED`, never a version-confirmed hit. Go dirty/development builds remain unevaluated. A compiled main module without a release version is retained as unknown, making that inventory partial; Check is still available, while Sync is refused. This does not evaluate the Go standard library/toolchain, infer .NET runtime vulnerability from a NuGet name, or analyze function reachability. Composer, RubyGems and Cargo remain inventory/sync only.
 
 After dependency remediation, restore/build again and rerun the job. Check the new versions and coverage before interpreting fewer matches. The application advisory reporting window still applies.
+
+
+## Large inventories
+
+An existing CycloneDX file can contain up to 50,000 component entries and 40 MiB. A decoded Monitor check report can contain up to 32 MiB. Jenkins retains the full artifacts and limits the findings preview to 100. When the current and previous artifacts exceed 24 MiB together, the build shows that historical comparison is unavailable. The current assessment and gate still run.
+
+CLI v0.14.0 packs large transfers. The server must enable the large inventory pilot for the organization. Allow up to 2 MiB for the packed request and 24 MiB for the normalized inventory. Other organizations keep their current limits. For simultaneous syncs, use separate sources and stagger jobs. Temporary contention may trigger bounded retries using the original revision and idempotency key. For a revision conflict, verify which writer last changed the source before retrying. Keep the published checksums intact. If a check exceeds the evidence limit, review a complete report in Monitor and any unevaluated components before approving the build.

@@ -267,7 +267,7 @@ public final class AwarelyScanBuilder extends Builder implements SimpleBuildStep
                         detailedLogging);
                 if (code != 0 && code != 3) throw new AbortException(collectionError(code));
             }
-            byte[] inventoryBytes = inventory.act(new AgentFiles.Read());
+            byte[] inventoryBytes = inventory.act(new AgentFiles.ReadInventory());
             ScanResult result =
                     ScanResult.local(applicationLabel, collector, "local", artifactPrefix, inventoryBytes, code == 3);
             listener.getLogger()
@@ -327,7 +327,8 @@ public final class AwarelyScanBuilder extends Builder implements SimpleBuildStep
                                 detailedLogging);
                 }
                 if (code != 0) throw new AbortException(remoteError(code));
-                byte[] report = work.child(mode + "-result.json").act(new AgentFiles.Read());
+                byte[] report = work.child(mode + "-result.json")
+                        .act(mode.equals("check") ? new AgentFiles.ReadCheck() : new AgentFiles.Read());
                 if (mode.equals("check"))
                     result = ScanResult.check(applicationLabel, collector, artifactPrefix, report, severityThreshold);
                 else {
@@ -354,7 +355,7 @@ public final class AwarelyScanBuilder extends Builder implements SimpleBuildStep
                     run,
                     result,
                     inventoryBytes,
-                    mode.equals("check") ? work.child("check-result.json").act(new AgentFiles.Read()) : null));
+                    mode.equals("check") ? work.child("check-result.json").act(new AgentFiles.ReadCheck()) : null));
             publishResult(run, result);
             listener.getLogger()
                     .println("Build comparison: " + result.getComparison().getMessage());
@@ -575,7 +576,7 @@ public final class AwarelyScanBuilder extends Builder implements SimpleBuildStep
         var n = BoundedJson.read(bytes);
         if (n.path("schemaVersion").asInt() != 1
                 || !"committed".equals(n.path("status").asText())
-                || BoundedJson.count(n, "sourceComponentCount", 5000) != components)
+                || BoundedJson.count(n, "sourceComponentCount", BoundedJson.MAX_INVENTORY_COMPONENTS) != components)
             throw new IOException("Invalid sync receipt");
     }
 

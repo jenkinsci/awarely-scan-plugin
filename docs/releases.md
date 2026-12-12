@@ -6,7 +6,7 @@ The canonical repository is [jenkinsci/awarely-scan-plugin](https://github.com/j
 
 Install from **Manage Jenkins → Plugins → Available plugins → Awarely Scan** for a new installation; use **Plugins → Updates** for an existing installation. Jenkins obtains plugins and checksums through its Update Center. The [plugin page](https://plugins.jenkins.io/awarely-scan/) and [official releases](https://github.com/jenkinsci/awarely-scan-plugin/releases) identify published versions. An Incrementals build is a development artifact, not an Update Center release. Validate upgrades on staging and retain a controller backup.
 
-CLI **v0.13.0** and managed Syft **1.54.1** remain pinned. Jenkins-hosted HPI releases use Jenkins publication infrastructure; the historical GitHub Sigstore command below applies only to the original GitHub-built assets.
+CLI **v0.14.0** and managed Syft **1.54.1** remain pinned. Jenkins-hosted HPI releases use Jenkins publication infrastructure; the historical GitHub Sigstore command below applies only to the original GitHub-built assets.
 
 ## Verified Update Center upgrade on 2026-12-11
 
