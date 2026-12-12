@@ -107,6 +107,24 @@ final class AgentFiles {
         }
     }
 
+    static final class ReadCheck extends MasterToSlaveFileCallable<byte[]> {
+        private static final long serialVersionUID = 1L;
+
+        @Override
+        public byte[] invoke(File file, VirtualChannel channel) throws IOException {
+            return read(file.toPath(), BoundedJson.CHECK_LIMIT);
+        }
+    }
+
+    static final class ReadInventory extends MasterToSlaveFileCallable<byte[]> {
+        private static final long serialVersionUID = 1L;
+
+        @Override
+        public byte[] invoke(File file, VirtualChannel channel) throws IOException {
+            return read(file.toPath(), BoundedJson.INVENTORY_LIMIT);
+        }
+    }
+
     static final class CopyInventory extends MasterToSlaveFileCallable<Void> {
         private static final long serialVersionUID = 1L;
         private final String destination;
@@ -117,7 +135,7 @@ final class AgentFiles {
 
         @Override
         public Void invoke(File file, VirtualChannel channel) throws IOException {
-            byte[] bytes = read(file.toPath(), 2 * 1024 * 1024);
+            byte[] bytes = read(file.toPath(), BoundedJson.INVENTORY_LIMIT);
             Path p = Path.of(destination);
             try (var out = Files.newOutputStream(
                     p, java.nio.file.StandardOpenOption.CREATE_NEW, java.nio.file.StandardOpenOption.WRITE)) {

@@ -99,8 +99,9 @@ public final class BuildComparison implements Serializable {
                 .root()
                 .child(result.getArtifactPath() + "/" + file)
                 .open()) {
-            byte[] bytes = in.readNBytes(BoundedJson.LIMIT + 1);
-            if (bytes.length > BoundedJson.LIMIT) throw new IOException("Artifact too large");
+            int max = file.equals("inventory.cdx.json") ? BoundedJson.INVENTORY_LIMIT : BoundedJson.CHECK_LIMIT;
+            byte[] bytes = in.readNBytes(max + 1);
+            if (bytes.length > max) throw new IOException("Artifact too large");
             return bytes;
         }
     }
@@ -114,12 +115,20 @@ public final class BuildComparison implements Serializable {
             byte[] previousReport,
             byte[] report)
             throws IOException {
+        // A comparison materializes two inventories and both reports. Keep
+        // this optional history feature within a separate controller budget.
+        long totalBytes = (long) previousInventory.length
+                + inventory.length
+                + (previousReport == null ? 0 : previousReport.length)
+                + (report == null ? 0 : report.length);
+        if (totalBytes > 24L * 1024 * 1024)
+            return unavailable("Comparison exceeds the controller budget. Current results and policy are unchanged.");
         var oldLocal = ScanResult.local("comparison", "existing", "local", "", previousInventory, false);
         var newLocal = ScanResult.local("comparison", "existing", "local", "", inventory, false);
         if (oldLocal.isIncomplete() || newLocal.isIncomplete())
             return unavailable("Component comparison requires complete selected-input coverage in both inventories.");
-        var oldBom = BoundedJson.read(previousInventory);
-        var newBom = BoundedJson.read(inventory);
+        var oldBom = BoundedJson.readInventory(previousInventory);
+        var newBom = BoundedJson.readInventory(inventory);
         if (!inventoryScope(oldBom).equals(inventoryScope(newBom)))
             return unavailable("Selected inventory scope changed; no component or CVE comparison.");
         Map<String, String> before = components(oldBom), after = components(newBom);
@@ -135,7 +144,7 @@ public final class BuildComparison implements Serializable {
             if (oldCheck.getComponents() != oldLocal.getComponents()
                     || newCheck.getComponents() != newLocal.getComponents())
                 throw new IOException("Inventory and assessment counts differ");
-            JsonNode oldJson = BoundedJson.read(previousReport), newJson = BoundedJson.read(report);
+            JsonNode oldJson = BoundedJson.readReport(previousReport), newJson = BoundedJson.readReport(report);
             if (oldCheck.isIncomplete() || newCheck.isIncomplete()) {
                 findingMessage =
                         "CVE comparison unavailable: at least one assessment is partial or has unevaluated components.";

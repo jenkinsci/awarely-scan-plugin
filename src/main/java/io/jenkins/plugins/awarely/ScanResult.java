@@ -63,11 +63,12 @@ public final class ScanResult implements Serializable {
 
     static ScanResult local(String label, String collector, String mode, String artifacts, byte[] sbom, boolean partial)
             throws IOException {
-        JsonNode n = BoundedJson.read(sbom);
+        JsonNode n = BoundedJson.readInventory(sbom);
         if (!"CycloneDX".equals(n.path("bomFormat").asText())
                 || !"1.6".equals(n.path("specVersion").asText())
                 || !n.path("components").isArray()
-                || n.path("components").size() > 5000) throw new IOException("Invalid normalized inventory");
+                || n.path("components").size() > BoundedJson.MAX_INVENTORY_COMPONENTS)
+            throw new IOException("Invalid normalized inventory");
         boolean complete = false;
         for (JsonNode p : n.path("metadata").path("properties")) {
             if ("awarely:coverage".equals(p.path("name").asText())) {
@@ -96,20 +97,20 @@ public final class ScanResult implements Serializable {
 
     static ScanResult check(String label, String collector, String artifacts, byte[] data, String gate)
             throws IOException {
-        JsonNode n = BoundedJson.read(data),
+        JsonNode n = BoundedJson.readReport(data),
                 cov = n.path("coverage"),
                 comps = n.path("components"),
                 matches = n.path("matches");
         if (n.path("schemaVersion").asInt() != 1
                 || !"complete".equals(n.path("status").asText())
                 || !comps.isArray()
-                || comps.size() > 5000
+                || comps.size() > BoundedJson.MAX_INVENTORY_COMPONENTS
                 || !matches.isArray()
                 || matches.size() > 100000
                 || !cov.path("unevaluated").isArray()) throw new IOException("Invalid check report");
         String coverage = BoundedJson.text(cov, "inventoryCoverage", 16);
         if (!Set.of("complete", "partial").contains(coverage)
-                || BoundedJson.count(cov, "componentsSubmitted", 5000) != comps.size())
+                || BoundedJson.count(cov, "componentsSubmitted", BoundedJson.MAX_INVENTORY_COMPONENTS) != comps.size())
             throw new IOException("Inconsistent check coverage");
         String from = BoundedJson.text(cov, "from", 64), to = BoundedJson.text(cov, "to", 64);
         try {
