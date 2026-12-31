@@ -102,6 +102,12 @@ awarelyScan collector: 'npm', mode: 'check',
 
 `check` trimite identitățile normalizate ale pachetelor, versiunile și dovezile către API-ul Monitor configurat. Nu salvează inventarul și nu schimbă alertele. Jenkins păstrează raportul JSON complet și afișează un rezumat cu perioada, severitatea, precizia și componentele neevaluate.
 
+Opțiunea **Check CVEs** include și avize GHSA și EUVD fără identificator CVE. **Matched advisories** numără identificatorii distincți. Câmpul JSON `matchedCves` își păstrează numele. Două avize confirmate pentru aceeași versiune a unei singure componente înseamnă două potriviri și o singură componentă confirmată.
+
+**Distinct components with version matches** numără o singură dată fiecare poziție din inventar cu versiune confirmată. **Components with product hints only** numără pozițiile pentru care există indicii despre produs, dar lipsește confirmarea pe versiune. Verifică manual aceste versiuni. Totalurile folosesc întregul raport, chiar dacă interfața afișează doar primele 100 de rezultate. O componentă poate avea o potrivire și poate rămâne parțial neevaluată. Rapoartele vechi afișează doar valorile salvate la momentul rulării.
+
+La actualizare, dacă descărcările sunt dezactivate, pregătește arhiva verificată CLI v0.18.0 pe fiecare agent. Rulează verificarea preliminară. Prima scanare cu noua versiune CLI stabilește baza de comparație pentru următoarea rulare cu aceleași setări.
+
 - `REPORT_ONLY` afișează rezultatele fără prag de severitate.
 - `CRITICAL`, `HIGH`, `MEDIUM` sau `LOW` declanșează politica aleasă dacă există o potrivire confirmată pe versiune la acel nivel sau mai sus.
 - Potrivirile numai pe produs rămân vizibile, dar nu declanșează pragul pentru versiuni confirmate.
@@ -235,4 +241,4 @@ După remedierea dependențelor, execută din nou restore/build și jobul. Verif
 
 Pluginul poate citi un fișier CycloneDX cu până la 50.000 de componente și 40 MiB. Raportul Monitor poate avea până la 32 MiB după decomprimare. Jenkins păstrează fișierele complete și afișează primele 100 de rezultate. Dacă fișierele pentru rularea curentă și cea precedentă depășesc împreună 24 MiB, comparația cu rularea precedentă devine indisponibilă. Evaluarea curentă și regulile de blocare a build-ului rămân active.
 
-CLI v0.14.0 comprimă transferurile mari. Organizația trebuie să fie inclusă în programul pilot din Monitor. Limitele sunt de 2 MiB pentru cererea comprimată și 24 MiB pentru inventarul normalizat. Restul organizațiilor își păstrează limitele curente. Folosește surse separate și eșalonează joburile. Dacă serviciul este ocupat temporar, CLI poate repeta cererea de un număr limitat de ori, cu aceeași revizie și aceeași cheie de idempotență. La conflict de revizie, verifică cine a actualizat ultima dată sursa. Păstrează sumele de control publicate. Dacă verificarea depășește limita de rezultate, consultă raportul complet din Monitor și componentele neevaluate înainte de aprobarea build-ului.
+CLI v0.18.0 comprimă transferurile mari. Organizația trebuie să fie inclusă în programul pilot din Monitor. Limitele sunt de 2 MiB pentru cererea comprimată și 24 MiB pentru inventarul normalizat. Restul organizațiilor își păstrează limitele curente. Folosește surse separate și eșalonează joburile. Dacă serviciul este ocupat temporar, CLI poate repeta cererea de un număr limitat de ori, cu aceeași revizie și aceeași cheie de idempotență. La conflict de revizie, verifică cine a actualizat ultima dată sursa. Păstrează sumele de control publicate. Dacă verificarea depășește limita de rezultate, consultă raportul complet din Monitor și componentele neevaluate înainte de aprobarea build-ului.

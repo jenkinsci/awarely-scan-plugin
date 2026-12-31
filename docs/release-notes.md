@@ -1,3 +1,11 @@
+# Advisory reports with CLI v0.18.0
+
+- Jenkins verifies CLI v0.18.0 on Linux amd64 and arm64. Refresh offline agent caches before upgrading.
+- Check accepts standalone EUVD identifiers alongside CVE and GHSA. Existing version and severity rules still apply.
+- The build page counts distinct components with version matches separately from product hints only, using the full report. Coverage gaps remain visible. Older builds retain their original totals.
+
+[English guide](https://github.com/jenkinsci/awarely-scan-plugin/blob/main/docs/how-to.md#4-check-cves-and-set-a-build-policy) · [Ghid în română](https://github.com/jenkinsci/awarely-scan-plugin/blob/main/docs/how-to.ro.md)
+
 # Large inventories with CLI v0.14.0
 
 Jenkins verifies the v0.14.0 Linux CLI on amd64 and arm64. Organizations in the Monitor pilot can sync up to 50,000 unique components within the transfer limits. Large check results retain the full evidence and enforce the build gate even when a historical comparison is unavailable. The UI previews up to 100 findings.

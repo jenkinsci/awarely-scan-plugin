@@ -362,7 +362,7 @@ public final class AwarelyScanBuilder extends Builder implements SimpleBuildStep
             if (mode.equals("check"))
                 listener.getLogger()
                         .printf(
-                                "Awarely completed: %d components; %d matched CVEs; %d unevaluated. See Awarely Scan and the JSON artifacts.%n",
+                                "Awarely completed: %d components; %d matched advisories; %d unevaluated. See Awarely Scan and the JSON artifacts.%n",
                                 result.getComponents(), result.getMatchedCves(), result.getUnevaluated());
             else
                 listener.getLogger()

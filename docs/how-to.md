@@ -102,6 +102,12 @@ awarelyScan collector: 'npm', mode: 'check',
 
 `check` sends normalized package identities, versions and evidence to the configured Monitor API. It does not save inventory or change alerts. Jenkins archives the complete JSON result and shows a bounded preview with the assessment period, severity, precision and unevaluated count.
 
+**Check CVEs** also handles GHSA and EUVD advisories without a CVE. **Matched advisories** counts distinct IDs. The JSON field keeps its name, `matchedCves`. Two advisories confirmed for the same version of one component give two version matches and one confirmed component.
+
+**Distinct components with version matches** counts each submitted inventory position with a version match once. **Components with product hints only** counts positions with product hints and no version match. Review those versions manually. Both totals cover the full report even when the preview stops at 100 findings. A component with a match may also have an assessment gap. Older reports display only the counts stored at build time.
+
+When upgrading with downloads disabled, stage the verified CLI v0.18.0 archive on each agent. Run preflight. The first scan with the new CLI establishes the baseline for the next comparable build.
+
 - `REPORT_ONLY`: report findings without a severity gate.
 - `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`: trigger the selected build policy when a version-confirmed component match reaches that severity or higher.
 - Product-only matches remain visible but do not satisfy a version-confirmed gate.
@@ -227,4 +233,4 @@ After dependency remediation, restore/build again and rerun the job. Check the n
 
 An existing CycloneDX file can contain up to 50,000 component entries and 40 MiB. A decoded Monitor check report can contain up to 32 MiB. Jenkins retains the full artifacts and limits the findings preview to 100. When the current and previous artifacts exceed 24 MiB together, the build shows that historical comparison is unavailable. The current assessment and gate still run.
 
-CLI v0.14.0 packs large transfers. The server must enable the large inventory pilot for the organization. Allow up to 2 MiB for the packed request and 24 MiB for the normalized inventory. Other organizations keep their current limits. For simultaneous syncs, use separate sources and stagger jobs. Temporary contention may trigger bounded retries using the original revision and idempotency key. For a revision conflict, verify which writer last changed the source before retrying. Keep the published checksums intact. If a check exceeds the evidence limit, review a complete report in Monitor and any unevaluated components before approving the build.
+CLI v0.18.0 packs large transfers. The server must enable the large inventory pilot for the organization. Allow up to 2 MiB for the packed request and 24 MiB for the normalized inventory. Other organizations keep their current limits. For simultaneous syncs, use separate sources and stagger jobs. Temporary contention may trigger bounded retries using the original revision and idempotency key. For a revision conflict, verify which writer last changed the source before retrying. Keep the published checksums intact. If a check exceeds the evidence limit, review a complete report in Monitor and any unevaluated components before approving the build.

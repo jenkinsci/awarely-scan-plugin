@@ -160,6 +160,9 @@ class BuilderTest {
         var page = j.createWebClient().goTo(run.getUrl() + "awarely-scan/");
         assertTrue(
                 page.getByXPath("//*[@id='injected' or @id='label-injected']").isEmpty());
+        assertTrue(page.asNormalizedText().contains("Matched advisories: 1"));
+        assertTrue(page.asNormalizedText().contains("Distinct components with version matches: 1"));
+        assertTrue(page.asNormalizedText().contains("Components with product hints only: 0"));
         assertTrue(page.asNormalizedText().contains("<img id='injected'"));
     }
 }

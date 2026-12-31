@@ -8,7 +8,11 @@
 <h2>${result.label}</h2>
 <p>Collector: ${result.collector} · Action: ${result.mode} · Components: ${result.components} · Inventory coverage: ${result.coverage}</p>
 <j:choose><j:when test="${result.mode == 'check'}">
-<p>Matched CVEs: ${result.matchedCves} · Version-confirmed component matches: ${result.versionMatches} · Unevaluated components: ${result.unevaluated}</p>
+<p>Matched advisories: ${result.matchedCves} · Version-confirmed component matches: ${result.versionMatches} · Unevaluated components: ${result.unevaluated}</p>
+<j:if test="${result.confirmedComponents != null}">
+<p>Distinct components with version matches: ${result.confirmedComponents} · Components with product hints only: ${result.productOnlyComponents}</p>
+<p>Product hints need version review. Coverage gaps can also apply to components with matches.</p>
+</j:if>
 <p>Catalog period: ${result.period}</p>
 <j:if test="${result.gateExceeded}"><p><strong>The configured severity threshold was exceeded.</strong></p></j:if>
 <j:if test="${result.incomplete}"><p><strong>Assessment is incomplete. This result is not an all-clear.</strong></p></j:if>
