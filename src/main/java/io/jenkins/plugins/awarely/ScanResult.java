@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.BitSet;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -13,6 +14,9 @@ public final class ScanResult implements Serializable {
     private static final long serialVersionUID = 1L;
     private final String label, collector, mode, artifactPath, coverage, period;
     private final int components, matchedCves, versionMatches, unevaluated;
+    // Null on historical builds and actions that did not request an assessment.
+    private final Integer confirmedComponents, productOnlyComponents;
+
     private final boolean gateExceeded;
     private final List<Finding> findings;
     private String comparisonScope;
@@ -45,6 +49,8 @@ public final class ScanResult implements Serializable {
             int matchedCves,
             int versionMatches,
             int unevaluated,
+            Integer confirmedComponents,
+            Integer productOnlyComponents,
             boolean gateExceeded,
             List<Finding> findings) {
         this.label = label;
@@ -57,6 +63,8 @@ public final class ScanResult implements Serializable {
         this.matchedCves = matchedCves;
         this.versionMatches = versionMatches;
         this.unevaluated = unevaluated;
+        this.confirmedComponents = confirmedComponents;
+        this.productOnlyComponents = productOnlyComponents;
         this.gateExceeded = gateExceeded;
         this.findings = List.copyOf(findings);
     }
@@ -91,6 +99,8 @@ public final class ScanResult implements Serializable {
                 0,
                 0,
                 0,
+                null,
+                null,
                 false,
                 List.of());
     }
@@ -125,13 +135,17 @@ public final class ScanResult implements Serializable {
             BoundedJson.text(u, "reason", 128);
             unevaluated.add(index);
         }
+        // Count distinct submitted positions across the full report. Coverage gaps
+        // are independent: the same position can have a finding and an evaluation gap.
+        BitSet confirmed = new BitSet(comps.size());
+        BitSet productHints = new BitSet(comps.size());
         int versionMatches = 0, totalMatches = 0;
         boolean exceeded = false;
         List<Finding> preview = new ArrayList<>();
         Set<String> ids = new HashSet<>();
         for (JsonNode match : matches) {
             String id = BoundedJson.text(match, "cveId", 40), severity = BoundedJson.text(match, "severity", 16);
-            if (!id.matches("CVE-[0-9]{4}-[0-9]{4,}|GHSA-[A-Za-z0-9-]{14}")
+            if (!id.matches("CVE-[0-9]{4}-[0-9]{4,}|EUVD-[0-9]{4}-[0-9]+|GHSA-[A-Za-z0-9-]{14}")
                     || !ids.add(id)
                     || !Set.of("CRITICAL", "HIGH", "MEDIUM", "LOW", "NONE", "UNKNOWN")
                             .contains(severity)
@@ -145,9 +159,12 @@ public final class ScanResult implements Serializable {
                     throw new IOException("Invalid finding reference");
                 totalMatches++;
                 if ("version".equals(precision)) {
+                    confirmed.set(index);
                     versionMatches++;
                     if (!"REPORT_ONLY".equals(gate) && ScanPolicy.severity(severity) >= ScanPolicy.severity(gate))
                         exceeded = true;
+                } else {
+                    productHints.set(index);
                 }
                 JsonNode c = comps.get(index);
                 String name = BoundedJson.text(c, "name", 1024),
@@ -159,6 +176,7 @@ public final class ScanResult implements Serializable {
         if (BoundedJson.count(n.path("summary"), "matchedCves", 100000) != matches.size()
                 || BoundedJson.count(n.path("summary"), "componentMatches", 1000000) != totalMatches)
             throw new IOException("Inconsistent finding totals");
+        productHints.andNot(confirmed);
         return new ScanResult(
                 label,
                 collector,
@@ -170,6 +188,8 @@ public final class ScanResult implements Serializable {
                 matches.size(),
                 versionMatches,
                 unevaluated.size(),
+                confirmed.cardinality(),
+                productHints.cardinality(),
                 exceeded,
                 preview);
     }
@@ -208,6 +228,14 @@ public final class ScanResult implements Serializable {
 
     public int getVersionMatches() {
         return versionMatches;
+    }
+
+    public Integer getConfirmedComponents() {
+        return confirmedComponents;
+    }
+
+    public Integer getProductOnlyComponents() {
+        return productOnlyComponents;
     }
 
     public int getUnevaluated() {

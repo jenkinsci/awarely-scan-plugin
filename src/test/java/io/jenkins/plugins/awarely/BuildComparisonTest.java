@@ -43,6 +43,30 @@ class BuildComparisonTest {
     }
 
     @Test
+    void documentMetadataDoesNotChangeComponentsOrAdvisoryMatches() throws Exception {
+        byte[] legacy = inventory("1.0.0");
+        byte[] current = bytes("""
+            {"bomFormat":"CycloneDX","specVersion":"1.6","version":1,
+             "serialNumber":"urn:uuid:67ab3b20-49b9-40a2-8c24-a800ec314764",
+             "metadata":{"authors":[{"name":"Example"}],"lifecycles":[{"phase":"pre-build"}],
+              "properties":[{"name":"awarely:sbom-type","value":"source"},
+               {"name":"awarely:coverage","value":"complete-for-selected-inputs"},
+               {"name":"awarely:sbom-type-origin","value":"collection"},
+               {"name":"awarely:scope","value":"selected-application"}]},
+             "components":[{"type":"library","purl":"pkg:npm/demo@1.0.0","name":"demo","version":"1.0.0"}]}
+            """);
+        byte[] advisory =
+                bytes(new String(report("1.0.0", 1), StandardCharsets.UTF_8).replace("CVE-2026-10000", "EUVD-2026-7"));
+        var comparison = compare(legacy, current, advisory, advisory);
+        assertTrue(comparison.isAvailable());
+        assertTrue(comparison.getChanges().isEmpty());
+        assertEquals(0, comparison.getAddedComponents());
+        assertEquals(0, comparison.getRemovedComponents());
+        assertEquals(0, comparison.getAddedMatches());
+        assertEquals(0, comparison.getRemovedMatches());
+    }
+
+    @Test
     void versionChangesAreAdditionsAndRemovalsNotClaimsOfFixes() throws Exception {
         var c = compare(inventory("1.0.0"), inventory("2.0.0"), report("1.0.0", 2), report("2.0.0", 0));
         assertTrue(c.isAvailable());

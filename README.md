@@ -4,7 +4,9 @@ Awarely Scan collects software inventory on Jenkins agents. It can save an SBOM 
 
 [Latest Jenkins-hosted release](https://github.com/jenkinsci/awarely-scan-plugin/releases/latest) · [Jenkins Plugin Site](https://plugins.jenkins.io/awarely-scan/) · [Release verification](docs/releases.md)
 
-This branch pins CLI `v0.14.0` for Linux amd64 and arm64. Large inventory support requires an enabled Monitor organization. See [transfer limits and build gates](docs/how-to.md#large-inventories) or [limite și verificări](docs/how-to.ro.md#inventare-mari). Check the installed plugin version before using these limits.
+This branch pins CLI `v0.18.0` for Linux amd64 and arm64. Large inventory support requires an enabled Monitor organization. See [transfer limits and build gates](docs/how-to.md#large-inventories) or [limite și verificări](docs/how-to.ro.md#inventare-mari). Check the installed plugin version before using these limits.
+
+Check reports support CVE, GHSA and standalone EUVD identifiers. Jenkins shows how many components have version matches and how many have product hints only. [Read the counts](docs/how-to.md#4-check-cves-and-set-a-build-policy) · [Cum interpretezi raportul](docs/how-to.ro.md).
 
 ## Quick start — sync a Linux agent
 
